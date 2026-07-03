@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pemesanan & Reservasi Wisata - Madura Tourism Chain (MTC)</title>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Custom Style CSS -->
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body class="bg-light">
+
+    <!-- Global Nav Placeholder -->
+    <div id="global-navbar"></div>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          
+          <!-- Booking card -->
+          <div class="card border-0 shadow-lg overflow-hidden rounded-4">
+            <div class="bg-mtc-gradient p-4 text-white">
+              <div class="d-flex align-items-center gap-3">
+                <div class="bg-white bg-opacity-15 text-white rounded p-2.5 d-flex align-items-center justify-content-center" style="width: 46px; height: 46px;">
+                  <i class="fas fa-calendar-alt fs-4"></i>
+                </div>
+                <div>
+                  <h4 class="fw-extrabold mb-1 text-white">Formulir Reservasi Tiket Wisata</h4>
+                  <p class="small text-white-50 mb-0">Platform Digital Supply Chain Pariwisata Madura Terintegrasi</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body p-4 p-md-5 bg-white">
+              <div id="booking-alert" class="alert alert-danger d-none" role="alert"></div>
+              <div id="success-alert" class="alert alert-success d-none text-center p-4" role="alert">
+                <i class="fas fa-check-circle fs-1 text-success mb-3"></i>
+                <h4 class="fw-bold text-mtc-blue">Pemesanan Anda Berhasil!</h4>
+                <p class="mb-4">Tiket reservasi Anda telah tercatat dan dikirim ke Pengelola Desa Wisata Madura untuk diproses verifikasi persetujuan (Approved) secara langsung.</p>
+                <div class="d-flex gap-2 justify-content-center">
+                  <a href="dashboard-wisatawan.html" class="btn btn-mtc-primary">Buka Dashboard Saya</a>
+                  <a href="index.html" class="btn btn-outline-secondary">Kembali ke Beranda</a>
+                </div>
+              </div>
+
+              <!-- Login Guard Panel (Shows if Guest) -->
+              <div id="login-guard-panel" class="alert alert-warning border border-warning p-4 rounded-3 mb-4 d-none">
+                <h6 class="fw-bold text-dark mb-2"><i class="fas fa-exclamation-triangle text-warning me-2"></i>Anda Masuk Sebagai Tamu (Guest)</h6>
+                <p class="small text-muted mb-3">Sistem supply chain membutuhkan identitas wisatawan yang valid untuk memetakan kepemilikan reservasi di sistem.</p>
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                  <a href="login.html" class="btn btn-primary btn-sm"><i class="fas fa-sign-in-alt me-1"></i> Masuk Sekarang</a>
+                  <span class="small text-muted">atau gunakan Akun Demo Instan:</span>
+                  <button onclick="quickLoginDemo('wisatawan@mtc.com', 'wisatawan')" class="btn btn-outline-success btn-xs py-1 px-2 text-xs" style="font-size:11px;">Aktifkan Andi Wijaya (Wisatawan)</button>
+                </div>
+              </div>
+
+              <!-- FORM CONTENT -->
+              <form id="form-booking">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label small fw-bold text-mtc-blue"><i class="fas fa-box-open me-1 text-muted"></i> Pilih Paket Wisata Edukasi</label>
+                    <select id="booking-paket" class="form-select form-select-lg fs-6" onchange="calculatePrice()" required>
+                      <!-- Populated dynamically -->
+                    </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label small fw-bold text-mtc-blue"><i class="fas fa-calendar-day me-1 text-muted"></i> Tanggal Kunjungan</label>
+                    <input type="date" id="booking-date" class="form-control form-control-lg fs-6" required />
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label small fw-bold text-mtc-blue"><i class="fas fa-users me-1 text-muted"></i> Jumlah Pengunjung</label>
+                    <input type="number" id="booking-visitors" class="form-control form-control-lg fs-6" min="1" max="100" value="1" oninput="calculatePrice()" required />
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label small fw-bold text-mtc-blue"><i class="fas fa-wallet me-1 text-muted"></i> Metode Pembayaran Simulasi</label>
+                    <select id="booking-payment" class="form-select form-select-lg fs-6" required>
+                      <option value="QRIS">QRIS MTC (Otomatis)</option>
+                      <option value="Transfer Bank">Transfer Bank Mandiri / BCA</option>
+                      <option value="MTC Wallet">MTC Coins Wallet</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Price summary visual board -->
+                <div class="bg-light p-4 rounded-3 border mb-4 mt-3">
+                  <h6 class="fw-bold text-mtc-blue mb-3 border-bottom pb-2">Rincian Rantai Biaya (Cost Chain)</h6>
+                  <div class="d-flex justify-content-between mb-2 text-muted small">
+                    <span>Harga Satuan Paket Wisata:</span>
+                    <span id="label-unit-price">Rp 0</span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2 text-muted small">
+                    <span>Kuantitas Pengunjung:</span>
+                    <span id="label-visitors-cnt">1 Orang</span>
+                  </div>
+                  <div class="d-flex justify-content-between mb-2 text-muted small">
+                    <span>Biaya Layanan Gerbang MTC:</span>
+                    <span class="text-success fw-bold">IDR 0 (Gratis UAS)</span>
+                  </div>
+                  <hr class="my-2 border-secondary border-opacity-25">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold text-mtc-blue">Total Biaya Rantai Suplai:</span>
+                    <span class="fw-extrabold text-mtc-green fs-4" id="label-total-price">Rp 0</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn btn-mtc-success btn-lg w-100 py-3 fs-6"><i class="fas fa-check-double me-2"></i> Konfirmasi Booking Paket</button>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <!-- Global Footer Placeholder -->
+    <div id="global-footer"></div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core App JS -->
+    <script type="module" src="js/app.js"></script>
+
+    <!-- Page Booking Logic -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const user = MTC_Session.getUser();
+        
+        // Show login warning if not logged in
+        if (!user) {
+          document.getElementById("login-guard-panel").classList.remove("d-none");
+        }
+
+        // Populate packages select list
+        const db = MTC_DB.get();
+        const selectBox = document.getElementById("booking-paket");
+        selectBox.innerHTML = "";
+
+        db.paket.forEach(p => {
+          const w = db.wisata.find(item => item.id === p.wisataId);
+          selectBox.innerHTML += `<option value="${p.id}" data-harga="${p.harga}">${p.nama} (${w ? w.nama : 'Wisata'})</option>`;
+        });
+
+        // Detect parameter package ID
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlPaketId = parseInt(urlParams.get("paketId"));
+        if (!isNaN(urlPaketId)) {
+          selectBox.value = urlPaketId;
+        }
+
+        // Set min date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById("booking-date").setAttribute("min", today);
+        document.getElementById("booking-date").value = today;
+
+        // Run initial calculations
+        calculatePrice();
+
+        // Handle Form Submission
+        const bookingForm = document.getElementById("form-booking");
+        bookingForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const activeUser = MTC_Session.getUser();
+
+          if (!activeUser) {
+            alert("Silakan login terlebih dahulu untuk melakukan reservasi tiket wisata!");
+            window.location.href = "login.html";
+            return;
+          }
+
+          if (activeUser.role !== "Wisatawan") {
+            alert("Hanya pengguna terdaftar dengan role 'Wisatawan' yang dapat memesan tiket reservasi!");
+            return;
+          }
+
+          const database = MTC_DB.get();
+          const selectedPaketId = parseInt(selectBox.value);
+          const chosenPaket = database.paket.find(p => p.id === selectedPaketId);
+          const date = document.getElementById("booking-date").value;
+          const visitors = parseInt(document.getElementById("booking-visitors").value);
+
+          const finalCost = chosenPaket ? chosenPaket.harga * visitors : 0;
+
+          const newBooking = {
+            id: generateId(),
+            userId: activeUser.id,
+            paketId: selectedPaketId,
+            tanggal: date,
+            pengunjung: visitors,
+            totalHarga: finalCost,
+            status: "Pending" // Automatically sent as Pending to Pengelola Wisata's desk
+          };
+
+          database.reservasi.push(newBooking);
+          MTC_DB.save(database);
+
+          // Hide form, show success
+          bookingForm.classList.add("d-none");
+          document.getElementById("success-alert").classList.remove("d-none");
+          document.getElementById("login-guard-panel").classList.add("d-none");
+        });
+      });
+
+      function calculatePrice() {
+        const selectBox = document.getElementById("booking-paket");
+        const selectedOption = selectBox.options[selectBox.selectedIndex];
+        if (!selectedOption) return;
+
+        const unitPrice = parseInt(selectedOption.getAttribute("data-harga"));
+        const visitors = parseInt(document.getElementById("booking-visitors").value) || 1;
+
+        const totalCost = unitPrice * visitors;
+
+        // Update view
+        document.getElementById("label-unit-price").innerText = formatRupiah(unitPrice);
+        document.getElementById("label-visitors-cnt").innerText = `${visitors} Orang`;
+        document.getElementById("label-total-price").innerText = formatRupiah(totalCost);
+      }
+    </script>
+  </body>
+</html>

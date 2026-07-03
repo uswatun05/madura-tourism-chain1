@@ -1,0 +1,6 @@
+{
+  "name": "Madura Tourism Chain",
+  "description": "Connecting Madura Tourism Ecosystem Digitally. A Digital Supply Chain (DSC) platform integrating tourists, tourism managers, UMKM, and administrators.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

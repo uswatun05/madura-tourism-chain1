@@ -1,0 +1,306 @@
+/* Madura Tourism Chain (MTC) - Custom Style Sheet */
+:root {
+  --mtc-blue-dark: #0f3057;
+  --mtc-blue: #00587a;
+  --mtc-blue-light: #008891;
+  --mtc-green: #2ecc71;
+  --mtc-green-dark: #27ae60;
+  --mtc-green-light: #e8f8f5;
+  --mtc-white: #ffffff;
+  --mtc-gray-light: #f4f6f9;
+  --mtc-gray-dark: #2c3e50;
+  --sidebar-width: 260px;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--mtc-gray-light);
+  color: var(--mtc-gray-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Navbar and Theme branding */
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.text-mtc-blue {
+  color: var(--mtc-blue) !important;
+}
+.text-mtc-green {
+  color: var(--mtc-green-dark) !important;
+}
+.bg-mtc-blue {
+  background-color: var(--mtc-blue) !important;
+}
+.bg-mtc-blue-dark {
+  background-color: var(--mtc-blue-dark) !important;
+}
+.bg-mtc-green {
+  background-color: var(--mtc-green) !important;
+}
+.bg-mtc-green-dark {
+  background-color: var(--mtc-green-dark) !important;
+}
+.bg-mtc-gradient {
+  background: linear-gradient(135deg, var(--mtc-blue-dark) 0%, var(--mtc-blue) 50%, var(--mtc-blue-light) 100%) !important;
+}
+.bg-mtc-green-gradient {
+  background: linear-gradient(135deg, var(--mtc-green-dark) 0%, var(--mtc-green) 100%) !important;
+}
+
+/* Primary buttons */
+.btn-mtc-primary {
+  background-color: var(--mtc-blue);
+  color: white;
+  border: none;
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.btn-mtc-primary:hover {
+  background-color: var(--mtc-blue-dark);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-mtc-success {
+  background-color: var(--mtc-green-dark);
+  color: white;
+  border: none;
+  font-weight: 500;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+.btn-mtc-success:hover {
+  background-color: #1e8449;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Base App Cards */
+.card-mtc {
+  background: var(--mtc-white);
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card-mtc:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+}
+
+.card-mtc-stat {
+  border-left: 4px solid var(--mtc-blue);
+}
+.card-mtc-stat-green {
+  border-left: 4px solid var(--mtc-green);
+}
+
+/* Sidebar Dashboard Layout */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--mtc-blue-dark);
+  color: rgba(255, 255, 255, 0.85);
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.sidebar .brand {
+  padding: 1.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 1rem 0;
+  margin: 0;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.sidebar-item {
+  margin: 0.2rem 1rem;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+
+.sidebar-link i {
+  width: 24px;
+  margin-right: 10px;
+  font-size: 1.1rem;
+  text-align: center;
+}
+
+.sidebar-link:hover, .sidebar-link.active {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar-link.active {
+  background-color: var(--mtc-green);
+  color: white;
+}
+
+.dashboard-content {
+  flex-grow: 1;
+  margin-left: var(--sidebar-width);
+  padding: 2rem;
+  background-color: var(--mtc-gray-light);
+  min-height: 100vh;
+  transition: all 0.3s;
+}
+
+/* User Profile Widget in Sidebar Footer */
+.sidebar-footer {
+  padding: 1rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Digital Supply Chain Visual Flow */
+.dsc-flow-container {
+  background: white;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  margin-bottom: 2rem;
+}
+
+.dsc-step {
+  text-align: center;
+  position: relative;
+  padding: 1rem;
+}
+
+.dsc-step-icon {
+  width: 60px;
+  height: 60px;
+  line-height: 60px;
+  border-radius: 50%;
+  background-color: var(--mtc-green-light);
+  color: var(--mtc-green-dark);
+  font-size: 1.5rem;
+  margin: 0 auto 1rem;
+  box-shadow: 0 4px 8px rgba(46, 204, 113, 0.15);
+  transition: all 0.3s;
+}
+
+.dsc-step-active .dsc-step-icon {
+  background-color: var(--mtc-blue);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 88, 122, 0.3);
+}
+
+.dsc-connector {
+  position: absolute;
+  top: 40px;
+  right: -50%;
+  width: 100%;
+  height: 2px;
+  background-color: #dee2e6;
+  z-index: 1;
+}
+
+.dsc-connector-active {
+  background-color: var(--mtc-green);
+}
+
+/* Hide connectors on mobile or small devices */
+@media (max-width: 991.98px) {
+  .dsc-connector {
+    display: none;
+  }
+  
+  .sidebar {
+    margin-left: calc(-1 * var(--sidebar-width));
+  }
+  
+  .sidebar.active {
+    margin-left: 0;
+  }
+  
+  .dashboard-content {
+    margin-left: 0;
+  }
+}
+
+/* Rating stars style */
+.rating-stars i {
+  color: #f1c40f;
+  margin-right: 2px;
+}
+
+/* Footer Section */
+footer {
+  background-color: var(--mtc-blue-dark);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 3rem 0;
+  margin-top: auto;
+}
+
+footer a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+footer a:hover {
+  color: var(--mtc-green);
+}
+
+/* Hero Section */
+.hero-section {
+  background: linear-gradient(rgba(15, 48, 87, 0.85), rgba(0, 88, 122, 0.85)), url('https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=1600&q=80') no-repeat center center;
+  background-size: cover;
+  padding: 8rem 0;
+  color: white;
+}
+
+/* Badge styles */
+.badge-pending {
+  background-color: #f39c12;
+  color: white;
+}
+.badge-approved {
+  background-color: #2ecc71;
+  color: white;
+}
+.badge-completed {
+  background-color: #3498db;
+  color: white;
+}
+.badge-cancelled {
+  background-color: #e74c3c;
+  color: white;
+}

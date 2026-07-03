@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard UMKM - Madura Tourism Chain (MTC)</title>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Custom Style CSS -->
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+
+    <div class="dashboard-container">
+      
+      <!-- Modern Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <a class="text-decoration-none d-flex align-items-center gap-2" href="index.html">
+            <div class="bg-mtc-green text-white rounded p-2 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+              <i class="fas fa-link" style="font-size: 14px;"></i>
+            </div>
+            <div>
+              <h6 class="text-white mb-0 fw-bold" style="font-size: 14px;">MTC Hub</h6>
+              <small class="text-white-50" style="font-size: 9px; font-weight: 500;">Sentra UMKM</small>
+            </div>
+          </a>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="#" class="sidebar-link active" onclick="switchTab('overview', this)">
+              <i class="fas fa-store"></i> Ringkasan UMKM
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="#" class="sidebar-link" onclick="switchTab('produk', this)">
+              <i class="fas fa-boxes"></i> Kelola Produk
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="#" class="sidebar-link" onclick="switchTab('pesanan', this)">
+              <i class="fas fa-shopping-basket"></i> Pesanan Masuk
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="#" class="sidebar-link" onclick="switchTab('laporan', this)">
+              <i class="fas fa-file-invoice-dollar"></i> Laporan Keuntungan
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="index.html" class="sidebar-link">
+              <i class="fas fa-home"></i> Halaman Utama
+            </a>
+          </li>
+        </ul>
+        <div class="sidebar-footer">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="bg-mtc-green text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 34px; height: 34px; font-size: 12px;">RH</div>
+            <div style="font-size: 12px; line-height: 1.2;">
+              <div class="fw-bold text-white" id="sidebar-user-name">Rahmat Hidayat</div>
+              <small class="text-white-50">Pemilik Usaha</small>
+            </div>
+          </div>
+          <button class="btn btn-outline-danger btn-sm w-100 py-1" onclick="MTC_Session.logout()"><i class="fas fa-sign-out-alt me-1"></i> Keluar</button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+      <main class="dashboard-content">
+        
+        <!-- Header -->
+        <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+          <div>
+            <h4 class="fw-extrabold text-mtc-blue" id="dashboard-title">Overview Ringkasan UMKM</h4>
+            <p class="text-muted small mb-0">UAS Prototype - Ekosistem Digital Supply Chain Pariwisata Madura</p>
+          </div>
+          <div class="text-end d-none d-md-block">
+            <span class="badge bg-mtc-blue-dark py-2 px-3"><i class="fas fa-clock me-1"></i> 1 Juli 2026</span>
+          </div>
+        </header>
+
+        <!-- DYNAMIC PANELS -->
+
+        <!-- PANEL 1: OVERVIEW -->
+        <div id="panel-overview" class="tab-panel">
+          
+          <!-- Stat cards -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-3">
+              <div class="card p-3 card-mtc border-start border-primary border-4 shadow-sm h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="text-muted small fw-semibold">Jumlah Jenis Produk</span>
+                    <h3 class="fw-extrabold text-mtc-blue mt-1 mb-0" id="cnt-jenis-produk">0 Jenis</h3>
+                  </div>
+                  <div class="bg-primary bg-opacity-10 text-primary rounded p-3"><i class="fas fa-boxes fs-4"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card p-3 card-mtc border-start border-success border-4 shadow-sm h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="text-muted small fw-semibold">Pesanan Masuk</span>
+                    <h3 class="fw-extrabold text-mtc-green mt-1 mb-0" id="cnt-pesanan-masuk">0 Unit</h3>
+                  </div>
+                  <div class="bg-success bg-opacity-10 text-success rounded p-3"><i class="fas fa-shopping-cart fs-4"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card p-3 card-mtc border-start border-warning border-4 shadow-sm h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="text-muted small fw-semibold">Produk Terlaris</span>
+                    <h5 class="fw-extrabold text-warning mt-1 mb-0" id="cnt-best-seller">N/A</h5>
+                  </div>
+                  <div class="bg-warning bg-opacity-10 text-warning rounded p-3"><i class="fas fa-fire fs-4"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-3">
+              <div class="card p-3 card-mtc border-start border-info border-4 shadow-sm h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="text-muted small fw-semibold">Pendapatan Bersih</span>
+                    <h4 class="fw-extrabold text-info mt-1 mb-0" id="cnt-pendapatan">Rp 0</h4>
+                  </div>
+                  <div class="bg-info bg-opacity-10 text-info rounded p-3"><i class="fas fa-money-bill-wave fs-4"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sales analysis graph and Quick logs -->
+          <div class="row g-4 mb-4">
+            <div class="col-lg-8">
+              <div class="card border-0 shadow-sm p-4 h-100">
+                <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-chart-line text-mtc-green me-2"></i>Statistik Penjualan Produk</h5>
+                <p class="text-muted small">Grafik kontribusi omset per produk Anda.</p>
+                <div class="d-flex flex-column gap-3" id="sales-bars-container">
+                  <!-- JS -->
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4">
+              <div class="card border-0 shadow-sm p-4 h-100">
+                <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-info-circle text-mtc-green me-2"></i>Status Toko Anda</h5>
+                <div class="bg-light p-3 rounded border text-center mb-3">
+                  <div class="small text-muted mb-1">Grup Usaha:</div>
+                  <h6 class="fw-bold text-mtc-blue mb-2" id="sc-usaha-title">Galeri Keris Pusaka Madura</h6>
+                  <span class="badge bg-success-subtle text-success border border-success border-opacity-25" id="sc-usaha-verif"><i class="fas fa-check-circle"></i> Terverifikasi Admin</span>
+                </div>
+                <div class="small text-muted mb-2"><i class="fas fa-truck-loading me-1 text-mtc-green"></i> Informasi Distribusi:</div>
+                <p class="small text-muted" style="line-height: 1.5;">Semua pesanan yang masuk harus segera diproses packing & dikoordinasikan dengan pos pengiriman lokal untuk dikirim langsung ke alamat Wisatawan.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PANEL 2: KELOLA PRODUK -->
+        <div id="panel-produk" class="tab-panel d-none">
+          <div class="card border-0 shadow-sm p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold text-mtc-blue mb-0"><i class="fas fa-boxes text-mtc-green me-2"></i>Daftar Inventaris Produk</h5>
+              <button class="btn btn-mtc-primary btn-sm" onclick="showAddProductModal()"><i class="fas fa-plus me-1"></i> Tambah Produk Baru</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Gambar</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori</th>
+                    <th>Harga Jual</th>
+                    <th>Stok Barang</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-produk-body">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: PESANAN MASUK -->
+        <div id="panel-pesanan" class="tab-panel d-none">
+          <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-shopping-basket text-mtc-green me-2"></i>Daftar Pesanan Dari Wisatawan</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Nama Pembeli</th>
+                    <th>Produk Dipesan</th>
+                    <th>Jumlah</th>
+                    <th>Total Pembayaran</th>
+                    <th>Tanggal Pesan</th>
+                    <th>Status Alur</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-pesanan-body">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 4: LAPORAN KEUNTUNGAN -->
+        <div id="panel-laporan" class="tab-panel d-none">
+          <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-file-invoice-dollar text-mtc-green me-2"></i>Laporan Keuangan & Buku Transaksi</h5>
+            
+            <div class="row g-4 mb-4 text-center">
+              <div class="col-md-4">
+                <div class="p-3 bg-light rounded border">
+                  <h4 class="fw-bold text-success" id="rep-total-sold">0 Unit</h4>
+                  <p class="text-muted small mb-0">Total Produk Terjual</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 bg-light rounded border">
+                  <h4 class="fw-bold text-mtc-blue" id="rep-total-revenue">Rp 0</h4>
+                  <p class="text-muted small mb-0">Total Omset Pendapatan</p>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="p-3 bg-light rounded border">
+                  <h4 class="fw-bold text-info" id="rep-total-transactions">0 Pesanan</h4>
+                  <p class="text-muted small mb-0">Jumlah Buku Transaksi</p>
+                </div>
+              </div>
+            </div>
+
+            <h6 class="fw-bold text-mtc-blue mb-2">Riwayat Pembukuan Transaksi:</h6>
+            <div class="table-responsive">
+              <table class="table table-striped align-middle">
+                <thead>
+                  <tr>
+                    <th>ID Transaksi</th>
+                    <th>Tanggal</th>
+                    <th>Konsumen</th>
+                    <th>Item Komoditas</th>
+                    <th>Jumlah</th>
+                    <th>Nominal</th>
+                    <th>Status Rantai</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-laporan-transaksi">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core App JS -->
+    <script type="module" src="js/app.js"></script>
+
+    <!-- Page UMKM Logic -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!checkPagePermission(["UMKM"])) return;
+        renderAllUmkmData();
+      });
+
+      function switchTab(tabId, element) {
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("d-none"));
+        document.getElementById("panel-" + tabId).classList.remove("d-none");
+        
+        document.querySelectorAll(".sidebar-link").forEach(l => l.classList.remove("active"));
+        if (element) element.classList.add("active");
+
+        let titles = {
+          overview: "Overview Ringkasan UMKM",
+          produk: "Kelola Produk Komoditas",
+          pesanan: "Kelola Pesanan Masuk",
+          laporan: "Laporan Pendapatan & Buku Keuangan"
+        };
+        document.getElementById("dashboard-title").innerText = titles[tabId] || "Dashboard UMKM";
+      }
+
+      function renderAllUmkmData() {
+        const db = MTC_DB.get();
+        const activeUser = MTC_Session.getUser();
+        if (activeUser) {
+          document.getElementById("sidebar-user-name").innerText = activeUser.name;
+        }
+
+        // Rahmat Hidayat (userId: 3) owns UMKM ID: 1 & 2
+        // We will combine data for UMKM owned by this user
+        const myUmkmIds = db.umkm.filter(u => u.userId === 3).map(u => u.id);
+        const myProducts = db.produk.filter(p => myUmkmIds.includes(p.umkmId));
+        const myProductIds = myProducts.map(p => p.id);
+        const myOrders = db.orders.filter(o => myProductIds.includes(o.produkId));
+
+        // Profile Usaha Info
+        const primaryUsaha = db.umkm.find(u => u.userId === 3);
+        if (primaryUsaha) {
+          document.getElementById("sc-usaha-title").innerText = primaryUsaha.namaUsaha;
+          document.getElementById("sc-usaha-verif").innerHTML = primaryUsaha.verified 
+            ? `<i class="fas fa-check-circle"></i> Terverifikasi Admin` 
+            : `<i class="fas fa-hourglass-half"></i> Menunggu Verifikasi Admin`;
+        }
+
+        // 1. Metric calculations
+        document.getElementById("cnt-jenis-produk").innerText = myProducts.length + " Jenis";
+        document.getElementById("cnt-pesanan-masuk").innerText = myOrders.length + " Unit";
+
+        // Best seller logic
+        let bestSellerName = "N/A";
+        if (myOrders.length > 0) {
+          // Group by product id
+          let counts = {};
+          myOrders.forEach(o => {
+            counts[o.produkId] = (counts[o.produkId] || 0) + o.jumlah;
+          });
+          let maxId = Object.keys(counts).reduce((a, b) => counts[a] > counts[b] ? a : b);
+          let bestPr = db.produk.find(p => p.id == maxId);
+          if (bestPr) bestSellerName = bestPr.nama;
+        }
+        document.getElementById("cnt-best-seller").innerText = bestSellerName;
+
+        // Revenue calculations
+        const totalRevenue = myOrders.filter(o => o.status !== "Cancelled").reduce((a,b) => a + b.totalHarga, 0);
+        document.getElementById("cnt-pendapatan").innerText = formatRupiah(totalRevenue);
+
+        // 2. Visual Sales Bar Charts (Omset contribution)
+        const salesBars = document.getElementById("sales-bars-container");
+        salesBars.innerHTML = "";
+        if (myProducts.length === 0) {
+          salesBars.innerHTML = `<div class="text-muted text-center py-4">Belum ada data penjualan tercatat</div>`;
+        } else {
+          myProducts.forEach(p => {
+            const pOrders = myOrders.filter(o => o.produkId === p.id && o.status !== "Cancelled");
+            const pSalesSum = pOrders.reduce((a,b) => a + b.totalHarga, 0);
+            const percentage = totalRevenue > 0 ? (pSalesSum / totalRevenue) * 100 : 0;
+            
+            salesBars.innerHTML += `
+              <div>
+                <div class="d-flex justify-content-between small mb-1 fw-semibold">
+                  <span>${p.nama}</span>
+                  <span>${formatRupiah(pSalesSum)} (${percentage.toFixed(0)}%)</span>
+                </div>
+                <div class="progress" style="height: 10px; border-radius: 5px;">
+                  <div class="progress-bar bg-mtc-green" role="progressbar" style="width: ${percentage}%"></div>
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        // 3. Render Products table
+        const tblProdukBody = document.getElementById("tbl-produk-body");
+        tblProdukBody.innerHTML = "";
+        myProducts.forEach(p => {
+          tblProdukBody.innerHTML += `
+            <tr>
+              <td><img src="${p.foto}" alt="${p.nama}" class="img-fluid rounded" style="width: 50px; height: 50px; object-fit: cover;" referrerPolicy="no-referrer"></td>
+              <td class="fw-bold text-mtc-blue small">${p.nama}</td>
+              <td><span class="badge bg-light text-dark border small">${p.kategori}</span></td>
+              <td class="fw-bold text-success small">${formatRupiah(p.harga)}</td>
+              <td>
+                <span class="badge ${p.stok > 3 ? 'bg-success':'bg-danger'}">${p.stok} unit</span>
+              </td>
+              <td>
+                <div class="d-flex gap-1">
+                  <button onclick="editProductPrompt('${p.id}')" class="btn btn-warning btn-sm py-0.5 px-2 text-white"><i class="fas fa-edit"></i></button>
+                  <button onclick="deleteProduct('${p.id}')" class="btn btn-danger btn-sm py-0.5 px-2"><i class="fas fa-trash-alt"></i></button>
+                </div>
+              </td>
+            </tr>
+          `;
+        });
+
+        // 4. Render Orders table
+        const tblPesananBody = document.getElementById("tbl-pesanan-body");
+        tblPesananBody.innerHTML = "";
+        myOrders.forEach(o => {
+          const user = db.users.find(u => u.id === o.userId);
+          const prod = db.produk.find(p => p.id === o.produkId);
+
+          let statusBadge = "bg-warning";
+          if (o.status === "Shipped") statusBadge = "bg-success";
+          else if (o.status === "Completed") statusBadge = "bg-info";
+          else if (o.status === "Cancelled") statusBadge = "bg-danger";
+
+          tblPesananBody.innerHTML += `
+            <tr>
+              <td><span class="font-mono text-muted">${o.id}</span></td>
+              <td class="fw-bold small">${user ? user.name : 'Wisatawan'}</td>
+              <td class="small fw-semibold text-mtc-blue">${prod ? prod.nama : 'Produk'}</td>
+              <td class="text-center">${o.jumlah}</td>
+              <td class="fw-bold text-success small">${formatRupiah(o.totalHarga)}</td>
+              <td class="small">${o.tanggal}</td>
+              <td><span class="badge ${statusBadge}">${o.status}</span></td>
+              <td>
+                <div class="d-flex gap-1">
+                  ${o.status === "Pending" ? `
+                    <button onclick="updateOrderStatus('${o.id}', 'Shipped')" class="btn btn-xs btn-success py-0.5 px-2 text-white" style="font-size:11px;">Kirim Barang</button>
+                    <button onclick="updateOrderStatus('${o.id}', 'Cancelled')" class="btn btn-xs btn-danger py-0.5 px-2 text-white" style="font-size:11px;">Tolak</button>
+                  ` : o.status === "Shipped" ? `
+                    <button onclick="updateOrderStatus('${o.id}', 'Completed')" class="btn btn-xs btn-primary py-0.5 px-2 text-white" style="font-size:11px;">Selesaikan</button>
+                  ` : `<span class="text-muted small">No Action</span>`}
+                </div>
+              </td>
+            </tr>
+          `;
+        });
+
+        // 5. Render reports metrics & list
+        document.getElementById("rep-total-sold").innerText = myOrders.filter(o => o.status === "Completed" || o.status === "Shipped").reduce((a,b) => a + b.jumlah, 0) + " Unit";
+        document.getElementById("rep-total-revenue").innerText = formatRupiah(totalRevenue);
+        document.getElementById("rep-total-transactions").innerText = myOrders.length + " Pesanan";
+
+        const tblLaporanBody = document.getElementById("tbl-laporan-transaksi");
+        tblLaporanBody.innerHTML = "";
+        myOrders.forEach(o => {
+          const user = db.users.find(u => u.id === o.userId);
+          const prod = db.produk.find(p => p.id === o.produkId);
+          
+          let statusBadge = "bg-warning";
+          if (o.status === "Shipped") statusBadge = "bg-success";
+          else if (o.status === "Completed") statusBadge = "bg-info";
+          else if (o.status === "Cancelled") statusBadge = "bg-danger";
+
+          tblLaporanBody.innerHTML += `
+            <tr>
+              <td><span class="font-mono text-muted">${o.id}</span></td>
+              <td class="small text-muted">${o.tanggal}</td>
+              <td class="small">${user ? user.name : 'Wisatawan'}</td>
+              <td class="small fw-semibold text-mtc-blue">${prod ? prod.nama : 'Produk'}</td>
+              <td class="text-center">${o.jumlah}</td>
+              <td class="fw-bold text-success small">${formatRupiah(o.totalHarga)}</td>
+              <td><span class="badge ${statusBadge}">${o.status}</span></td>
+            </tr>
+          `;
+        });
+      }
+
+      // Actions
+      window.updateOrderStatus = function(id, newStatus) {
+        const idParsed = isNaN(id) ? id : parseInt(id);
+        const db = MTC_DB.get();
+        const o = db.orders.find(item => item.id == idParsed);
+        if (o) {
+          o.status = newStatus;
+          
+          // Deduct product stock if shipped
+          if (newStatus === "Shipped") {
+            const prod = db.produk.find(p => p.id == o.produkId);
+            if (prod) {
+              prod.stok = Math.max(0, prod.stok - o.jumlah);
+            }
+          }
+
+          MTC_DB.save(db);
+          alert(`Status pesanan berhasil diupdate menjadi "${newStatus}"!`);
+          renderAllUmkmData();
+        }
+      };
+
+      window.deleteProduct = function(id) {
+        const idParsed = isNaN(id) ? id : parseInt(id);
+        if(confirm("Apakah Anda yakin ingin menghapus produk ini dari inventaris?")) {
+          const db = MTC_DB.get();
+          db.produk = db.produk.filter(p => p.id != idParsed);
+          MTC_DB.save(db);
+          renderAllUmkmData();
+        }
+      };
+
+      window.editProductPrompt = function(id) {
+        const idParsed = isNaN(id) ? id : parseInt(id);
+        const db = MTC_DB.get();
+        const p = db.produk.find(item => item.id == idParsed);
+        if (p) {
+          const newHarga = parseInt(prompt("Ubah Harga Produk (Angka saja):", p.harga));
+          if (isNaN(newHarga)) return;
+          const newStok = parseInt(prompt("Ubah Stok Produk:", p.stok));
+          if (isNaN(newStok)) return;
+
+          p.harga = newHarga;
+          p.stok = newStok;
+
+          MTC_DB.save(db);
+          alert("Data produk berhasil diperbarui.");
+          renderAllUmkmData();
+        }
+      };
+
+      window.showAddProductModal = function() {
+        const nama = prompt("Nama Produk:");
+        if (!nama) return;
+        const kategori = prompt("Kategori Produk (Kerajinan / Souvenir / Kuliner):");
+        if (!kategori) return;
+        const harga = parseInt(prompt("Harga Jual (Angka saja):"));
+        if (isNaN(harga)) return;
+        const stok = parseInt(prompt("Jumlah Stok Awal:"));
+        if (isNaN(stok)) return;
+        const foto = prompt("URL Link Foto Produk:", "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=400&q=80");
+        if (!foto) return;
+
+        const db = MTC_DB.get();
+        db.produk.push({
+          id: generateId(),
+          umkmId: 1, // Default Galeri Keris Pusaka Madura
+          nama,
+          kategori,
+          harga,
+          stok,
+          foto
+        });
+        MTC_DB.save(db);
+        alert("Produk baru berhasil ditambahkan ke katalog jualan.");
+        renderAllUmkmData();
+      };
+    </script>
+  </body>
+</html>

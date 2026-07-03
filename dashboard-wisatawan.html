@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Wisatawan - Madura Tourism Chain (MTC)</title>
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <!-- Custom Style CSS -->
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+
+    <div class="dashboard-container">
+      
+      <!-- Modern Sidebar -->
+      <aside class="sidebar">
+        <div class="brand">
+          <a class="text-decoration-none d-flex align-items-center gap-2" href="index.html">
+            <div class="bg-mtc-green text-white rounded p-2 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+              <i class="fas fa-link" style="font-size: 14px;"></i>
+            </div>
+            <div>
+              <h6 class="text-white mb-0 fw-bold" style="font-size: 14px;">MTC Hub</h6>
+              <small class="text-white-50" style="font-size: 9px; font-weight: 500;">Wisatawan Area</small>
+            </div>
+          </a>
+        </div>
+        <ul class="sidebar-menu">
+          <li class="sidebar-item">
+            <a href="#" class="sidebar-link active" onclick="switchTab('overview', this)">
+              <i class="fas fa-hiking"></i> Perjalanan Saya
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="#" class="sidebar-link" onclick="switchTab('reservasi', this)">
+              <i class="fas fa-calendar-check"></i> Riwayat Reservasi
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="#" class="sidebar-link" onclick="switchTab('pesanan', this)">
+              <i class="fas fa-shopping-bag"></i> Belanjaan Oleh-Oleh
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="wisata.html" class="sidebar-link">
+              <i class="fas fa-map-marked-alt"></i> Cari Destinasi Wisata
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="umkm.html" class="sidebar-link">
+              <i class="fas fa-store"></i> Cari Oleh-Oleh UMKM
+            </a>
+          </li>
+          <li class="sidebar-item">
+            <a href="index.html" class="sidebar-link">
+              <i class="fas fa-home"></i> Halaman Utama
+            </a>
+          </li>
+        </ul>
+        <div class="sidebar-footer">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <div class="bg-mtc-green text-white rounded-circle d-flex align-items-center justify-content-center fw-bold" style="width: 34px; height: 34px; font-size: 12px;">AW</div>
+            <div style="font-size: 12px; line-height: 1.2;">
+              <div class="fw-bold text-white" id="sidebar-user-name">Andi Wijaya</div>
+              <small class="text-white-50">Explorer Member</small>
+            </div>
+          </div>
+          <button class="btn btn-outline-danger btn-sm w-100 py-1" onclick="MTC_Session.logout()"><i class="fas fa-sign-out-alt me-1"></i> Keluar</button>
+        </div>
+      </aside>
+
+      <!-- Main Dashboard Content -->
+      <main class="dashboard-content">
+        
+        <!-- Header -->
+        <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
+          <div>
+            <h4 class="fw-extrabold text-mtc-blue" id="dashboard-title">Perjalanan Wisata Saya</h4>
+            <p class="text-muted small mb-0">UAS Prototype - Ekosistem Digital Supply Chain Pariwisata Madura</p>
+          </div>
+          <div class="text-end d-none d-md-block">
+            <span class="badge bg-mtc-blue-dark py-2 px-3"><i class="fas fa-clock me-1"></i> 1 Juli 2026</span>
+          </div>
+        </header>
+
+        <!-- DYNAMIC PANELS -->
+
+        <!-- PANEL 1: OVERVIEW -->
+        <div id="panel-overview" class="tab-panel">
+          
+          <!-- Quick counts -->
+          <div class="row g-4 mb-4">
+            <div class="col-md-4">
+              <div class="card p-3 card-mtc border-start border-primary border-4 shadow-sm h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="text-muted small fw-semibold">Reservasi Aktif</span>
+                    <h3 class="fw-extrabold text-mtc-blue mt-1 mb-0" id="cnt-active-tours">0 Paket</h3>
+                  </div>
+                  <div class="bg-primary bg-opacity-10 text-primary rounded p-3"><i class="fas fa-map-marked-alt fs-4"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card p-3 card-mtc border-start border-success border-4 shadow-sm h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="text-muted small fw-semibold">Produk Dibeli</span>
+                    <h3 class="fw-extrabold text-mtc-green mt-1 mb-0" id="cnt-products-bought">0 Item</h3>
+                  </div>
+                  <div class="bg-success bg-opacity-10 text-success rounded p-3"><i class="fas fa-shopping-bag fs-4"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card p-3 card-mtc border-start border-warning border-4 shadow-sm h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <span class="text-muted small fw-semibold">Ulasan Dikirim</span>
+                    <h3 class="fw-extrabold text-warning mt-1 mb-0" id="cnt-feedbacks">0 Feedback</h3>
+                  </div>
+                  <div class="bg-warning bg-opacity-10 text-warning rounded p-3"><i class="fas fa-comment-dots fs-4"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Digital Supply Chain visual log -->
+          <div class="card border-0 shadow-sm p-4 mb-4">
+            <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-link text-mtc-green me-2"></i>Status Integrasi Supply Chain Perjalanan Anda</h5>
+            <p class="text-muted small">MTC memantau status persetujuan, logistik pengiriman produk, serta penanganan feedback secara real-time.</p>
+            <div class="row g-3" id="sc-tourist-flow-visual">
+              <!-- JS -->
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-sm p-4 h-100">
+                <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-calendar-alt text-mtc-green me-2"></i>Jadwal Kunjungan Terdekat</h5>
+                <div class="d-flex flex-column gap-3" id="tourist-upcoming-list">
+                  <!-- JS -->
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-sm p-4 h-100">
+                <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-star text-mtc-green me-2"></i>Kirim Feedback & Rating Wisata</h5>
+                <p class="text-muted small">Bantu pengelola desa wisata meningkatkan kualitas rantai layanan dengan mengirim ulasan jujur Anda.</p>
+                <form id="form-submit-feedback">
+                  <div class="mb-3">
+                    <label class="form-label small fw-bold">Pilih Destinasi Wisata</label>
+                    <select id="fb-wisata-id" class="form-select" required>
+                      <!-- JS -->
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-bold">Berikan Rating Bintang</label>
+                    <select id="fb-rating" class="form-select" required>
+                      <option value="5">★★★★★ (5 - Sangat Istimewa)</option>
+                      <option value="4">★★★★☆ (4 - Sangat Bagus)</option>
+                      <option value="3">★★★☆☆ (3 - Cukup Bagus)</option>
+                      <option value="2">★★☆☆☆ (2 - Kurang Memuaskan)</option>
+                      <option value="1">★☆☆☆☆ (1 - Kecewa)</option>
+                    </select>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-bold">Ulasan / Komentar</label>
+                    <textarea id="fb-komentar" class="form-control" rows="3" placeholder="Bagikan pengalaman menarik Anda..." required></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-mtc-success w-100"><i class="fas fa-paper-plane me-1"></i> Kirim Feedback</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- PANEL 2: RIWAYAT RESERVASI -->
+        <div id="panel-reservasi" class="tab-panel d-none">
+          <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-history text-mtc-green me-2"></i>Riwayat Pemesanan Paket Wisata</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Nama Paket</th>
+                    <th>Tanggal Kunjungan</th>
+                    <th>Jumlah Orang</th>
+                    <th>Total Pembayaran</th>
+                    <th>Status Alur</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-riwayat-reservasi">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 3: BELANJAAN OLEH-OLEH -->
+        <div id="panel-pesanan" class="tab-panel d-none">
+          <div class="card border-0 shadow-sm p-4">
+            <h5 class="fw-bold text-mtc-blue mb-3"><i class="fas fa-truck text-mtc-green me-2"></i>Status Pembelian & Pengiriman Oleh-Oleh</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Ref ID</th>
+                    <th>Nama Produk</th>
+                    <th>Jumlah</th>
+                    <th>Total Belanja</th>
+                    <th>Tanggal Transaksi</th>
+                    <th>Status Distribusi</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="tbl-riwayat-belanja">
+                  <!-- JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Core App JS -->
+    <script type="module" src="js/app.js"></script>
+
+    <!-- Page Tourist Logic -->
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!checkPagePermission(["Wisatawan"])) return;
+        renderAllTouristData();
+
+        // Submit feedback handler
+        const feedbackForm = document.getElementById("form-submit-feedback");
+        feedbackForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const db = MTC_DB.get();
+          const activeUser = MTC_Session.getUser();
+          
+          const wisataId = parseInt(document.getElementById("fb-wisata-id").value);
+          const rating = parseInt(document.getElementById("fb-rating").value);
+          const komentar = document.getElementById("fb-komentar").value.trim();
+
+          const newFb = {
+            id: generateId(),
+            userId: activeUser.id,
+            wisataId,
+            rating,
+            komentar,
+            tanggal: new Date().toISOString().split('T')[0]
+          };
+
+          db.feedback.push(newFb);
+          MTC_DB.save(db);
+          
+          alert("Terima kasih! Feedback Anda sangat berharga bagi digital supply chain pariwisata Madura.");
+          feedbackForm.reset();
+          renderAllTouristData();
+        });
+      });
+
+      function switchTab(tabId, element) {
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("d-none"));
+        document.getElementById("panel-" + tabId).classList.remove("d-none");
+        
+        document.querySelectorAll(".sidebar-link").forEach(l => l.classList.remove("active"));
+        if (element) element.classList.add("active");
+
+        let titles = {
+          overview: "Perjalanan Wisata Saya",
+          reservasi: "Riwayat Pemesanan Paket Wisata",
+          pesanan: "Status Belanja Oleh-Oleh"
+        };
+        document.getElementById("dashboard-title").innerText = titles[tabId] || "Dashboard Wisatawan";
+      }
+
+      function renderAllTouristData() {
+        const db = MTC_DB.get();
+        const activeUser = MTC_Session.getUser();
+        if (activeUser) {
+          document.getElementById("sidebar-user-name").innerText = activeUser.name;
+        }
+
+        // Filter data belonging to current user
+        const myReservations = db.reservasi.filter(r => r.userId == activeUser.id);
+        const myOrders = db.orders.filter(o => o.userId == activeUser.id);
+        const myFeedbacks = db.feedback.filter(f => f.userId == activeUser.id);
+
+        // Populate counts
+        document.getElementById("cnt-active-tours").innerText = myReservations.filter(r => r.status === "Approved" || r.status === "Pending").length + " Paket";
+        document.getElementById("cnt-products-bought").innerText = myOrders.length + " Item";
+        document.getElementById("cnt-feedbacks").innerText = myFeedbacks.length + " Feedback";
+
+        // Populate tourist destinations dropdown in feedback form
+        const fbWisataDropdown = document.getElementById("fb-wisata-id");
+        fbWisataDropdown.innerHTML = "";
+        db.wisata.forEach(w => {
+          fbWisataDropdown.innerHTML += `<option value="${w.id}">${w.nama}</option>`;
+        });
+
+        // Render upcoming tours
+        const upcomingContainer = document.getElementById("tourist-upcoming-list");
+        upcomingContainer.innerHTML = "";
+        
+        const upcomingReservations = myReservations.filter(r => r.status === "Approved" || r.status === "Pending");
+        if (upcomingReservations.length === 0) {
+          upcomingContainer.innerHTML = `
+            <div class="text-center py-4 text-muted small">
+              <i class="fas fa-hiking fs-3 mb-2"></i>
+              <div>Belum ada jadwal perjalanan terdekat. Yuk pesan paket edukasi sekarang!</div>
+              <a href="paket.html" class="btn btn-mtc-primary btn-sm mt-3">Cari Paket Wisata</a>
+            </div>
+          `;
+        } else {
+          upcomingReservations.forEach(r => {
+            const paket = db.paket.find(p => p.id == r.paketId);
+            const wisata = paket ? db.wisata.find(w => w.id == paket.wisataId) : null;
+            
+            upcomingContainer.innerHTML += `
+              <div class="p-3 bg-light rounded-3 border">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <h6 class="fw-bold text-mtc-blue mb-0">${paket ? paket.nama : 'Paket Wisata'}</h6>
+                  <span class="badge ${r.status === 'Approved'?'bg-success':'bg-warning'}">${r.status}</span>
+                </div>
+                <small class="text-muted d-block mb-2"><i class="fas fa-map-marker-alt me-1 text-mtc-green"></i> ${wisata ? wisata.nama : 'Madura'}</small>
+                <div class="d-flex justify-content-between text-muted" style="font-size: 12px;">
+                  <span>Tanggal: <b>${r.tanggal}</b></span>
+                  <span>Jumlah: <b>${r.pengunjung} Orang</b></span>
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        // Render supply chain status timeline/flow
+        const scVisual = document.getElementById("sc-tourist-flow-visual");
+        scVisual.innerHTML = "";
+        
+        // Show last reservation status
+        const lastRes = myReservations[myReservations.length - 1];
+        const lastOrder = myOrders[myOrders.length - 1];
+
+        let resStepStatus = "Pending/No Booking";
+        let resColor = "text-secondary";
+        if (lastRes) {
+          resStepStatus = lastRes.status;
+          resColor = lastRes.status === "Approved" ? "text-success" : lastRes.status === "Completed" ? "text-primary" : "text-warning";
+        }
+
+        let orderStepStatus = "No Purchases";
+        let orderColor = "text-secondary";
+        if (lastOrder) {
+          orderStepStatus = lastOrder.status;
+          orderColor = lastOrder.status === "Shipped" ? "text-success" : lastOrder.status === "Completed" ? "text-primary" : "text-warning";
+        }
+
+        scVisual.innerHTML = `
+          <div class="col-md-4">
+            <div class="p-3 bg-light rounded text-center border">
+              <i class="fas fa-calendar-check fs-2 ${resColor} mb-2"></i>
+              <h6 class="fw-bold small mb-1">Pemesanan Paket Wisata</h6>
+              <span class="badge ${lastRes && lastRes.status === 'Approved' ? 'bg-success':'bg-secondary'}">${resStepStatus}</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 bg-light rounded text-center border">
+              <i class="fas fa-shipping-fast fs-2 ${orderColor} mb-2"></i>
+              <h6 class="fw-bold small mb-1">Logistik Oleh-Oleh UMKM</h6>
+              <span class="badge ${lastOrder && lastOrder.status === 'Shipped' ? 'bg-success':'bg-secondary'}">${orderStepStatus}</span>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="p-3 bg-light rounded text-center border">
+              <i class="fas fa-comments-dollar fs-2 text-warning mb-2"></i>
+              <h6 class="fw-bold small mb-1">Feedback Mutu Layanan</h6>
+              <span class="badge bg-secondary">${myFeedbacks.length} Terkirim</span>
+            </div>
+          </div>
+        `;
+
+        // Render reservations history
+        const tblResHistory = document.getElementById("tbl-riwayat-reservasi");
+        tblResHistory.innerHTML = "";
+        myReservations.forEach(r => {
+          const paket = db.paket.find(p => p.id == r.paketId);
+          let statusBadge = "bg-warning";
+          if (r.status === "Approved") statusBadge = "bg-success";
+          else if (r.status === "Completed") statusBadge = "bg-info";
+          else if (r.status === "Cancelled") statusBadge = "bg-danger";
+
+          tblResHistory.innerHTML += `
+            <tr>
+              <td><span class="font-mono text-muted">${r.id}</span></td>
+              <td class="fw-bold small text-mtc-blue">${paket ? paket.nama : 'Paket Wisata'}</td>
+              <td class="small">${r.tanggal}</td>
+              <td class="text-center">${r.pengunjung}</td>
+              <td class="fw-bold text-success small">${formatRupiah(r.totalHarga)}</td>
+              <td><span class="badge ${statusBadge}">${r.status}</span></td>
+              <td>
+                ${r.status === 'Pending' ? `
+                  <button onclick="cancelReservation('${r.id}')" class="btn btn-outline-danger btn-xs py-0.5 px-2" style="font-size:11px;">Batal</button>
+                ` : `<span class="text-muted small">-</span>`}
+              </td>
+            </tr>
+          `;
+        });
+
+        // Render purchase history
+        const tblBelanjaHistory = document.getElementById("tbl-riwayat-belanja");
+        tblBelanjaHistory.innerHTML = "";
+        myOrders.forEach(o => {
+          const prod = db.produk.find(p => p.id == o.produkId);
+          let statusBadge = "bg-warning";
+          if (o.status === "Shipped") statusBadge = "bg-success";
+          else if (o.status === "Completed") statusBadge = "bg-info";
+          else if (o.status === "Cancelled") statusBadge = "bg-danger";
+
+          tblBelanjaHistory.innerHTML += `
+            <tr>
+              <td><span class="font-mono text-muted">${o.id}</span></td>
+              <td class="fw-bold small text-mtc-blue">${prod ? prod.nama : 'Produk'}</td>
+              <td class="text-center">${o.jumlah}</td>
+              <td class="fw-bold text-success small">${formatRupiah(o.totalHarga)}</td>
+              <td class="small">${o.tanggal}</td>
+              <td><span class="badge ${statusBadge}">${o.status}</span></td>
+              <td>
+                ${o.status === 'Pending' ? `
+                  <button onclick="cancelOrder('${o.id}')" class="btn btn-outline-danger btn-xs py-0.5 px-2" style="font-size:11px;">Batal</button>
+                ` : o.status === 'Shipped' ? `
+                  <button onclick="completeOrder('${o.id}')" class="btn btn-success btn-xs py-0.5 px-2 text-white" style="font-size:11px;">Terima Barang</button>
+                ` : `<span class="text-muted small">-</span>`}
+              </td>
+            </tr>
+          `;
+        });
+      }
+
+      // Handlers
+      window.cancelReservation = function(id) {
+        const idParsed = isNaN(id) ? id : parseInt(id);
+        if (confirm("Apakah Anda yakin ingin membatalkan pesanan tiket reservasi ini?")) {
+          const db = MTC_DB.get();
+          const r = db.reservasi.find(item => item.id == idParsed);
+          if (r) {
+            r.status = "Cancelled";
+            MTC_DB.save(db);
+            alert("Reservasi berhasil dibatalkan.");
+            renderAllTouristData();
+          }
+        }
+      };
+
+      window.completeOrder = function(id) {
+        const idParsed = isNaN(id) ? id : parseInt(id);
+        const db = MTC_DB.get();
+        const o = db.orders.find(item => item.id == idParsed);
+        if (o) {
+          o.status = "Completed";
+          MTC_DB.save(db);
+          alert("Barang pesanan oleh-oleh dikonfirmasi sudah diterima dengan baik.");
+          renderAllTouristData();
+        }
+      };
+
+      window.cancelOrder = function(id) {
+        const idParsed = isNaN(id) ? id : parseInt(id);
+        if (confirm("Apakah Anda yakin ingin membatalkan pesanan oleh-oleh ini?")) {
+          const db = MTC_DB.get();
+          const o = db.orders.find(item => item.id == idParsed);
+          if (o) {
+            o.status = "Cancelled";
+            MTC_DB.save(db);
+            alert("Pesanan oleh-oleh berhasil dibatalkan.");
+            renderAllTouristData();
+          }
+        }
+      };
+    </script>
+  </body>
+</html>
